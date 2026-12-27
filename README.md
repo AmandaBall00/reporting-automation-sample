@@ -1,12 +1,13 @@
 # Reporting Automation Sample
 
 ## The problem
-A daily account report arrived as a raw data export. Turning it into something account teams could actually use meant manual cleanup, formatting, and calculations, every single day. Across the week that added up to about 10 hours of manual work.
+A daily order report arrived as a raw Salesforce export for the current week. Turning it into something account teams could actually use meant manual cleanup, formatting, roster lookups, and counts, every single day. Across the week that added up to about 10 hours of manual work.
 
 ## What I built
-- The raw report is generated automatically at 5 a.m.
-- At 8 a.m., an Excel macro formats the export: cleans headers, applies consistent formatting, adds calculated fields, and flags the rows that need attention.
-- The finished report is ready for the team with about 2 hours of human time a week, mostly review instead of rework.
+- Salesforce generates the order report at 5 a.m.
+- Power Automate saves the report to an incoming folder.
+- At 8 a.m., a scheduled task opens Excel and runs a VBA macro.
+- The macro finds the real header row, cleans Salesforce headers, looks up each employee's class from a roster, sorts by employee, adds count rows and a grand count, formats the report, saves it to a processed folder, and archives the raw CSV.
 
 ## The result
 - Manual effort: about 10 hours/week down to about 2 hours/week
@@ -14,8 +15,9 @@ A daily account report arrived as a raw data export. Turning it into something a
 - Fewer formatting errors, because the same steps run the same way every day
 
 ## In this repo
-- sample-data.csv: made-up account data in the shape of a raw export (no real company or client data)
-- format-report.bas: the formatting macro, adapted to the sample data
+- `daily-order-report-sample.bas`: cleaned sample of the daily macro, with made-up names and paths
+- `sample-data.csv`: made-up account data in the shape of a raw export
+- `format-report.bas`: smaller formatting macro sample
 
 ## Notes
-This is a sample rebuild for demonstration. It uses fictional data and simplified logic; the production version runs inside my employer's Microsoft 365 environment.
+Sample rebuild for demonstration. Fictional names, paths, and data only. No real company, client, or personal data.
